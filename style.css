@@ -1,16 +1,40 @@
-/* ---- Variabler ---- */
+/* ==========================================================
+   FRAM – style.css
+   Rekkefølge: variabler, generelt, felles, sider, responsivt
+   ========================================================== */
+
+/* ---- Variabler (hent verdiene fra Figma) ---- */
 :root {
-    /* legg inn farger og fonter fra Figma her */
+    /* Farger */
+    --color-cream: ;
+    --color-red: ;
+    --color-green: ;
+    --color-green-dark: ;
+    --color-blue-grey: ;
+    --color-text: ;
+    --color-white: ;
+
+    /* Fonter */
+    --font-serif: ;
+    --font-sans: ;
+
+    /* Avstander */
+    --space-s: ;
+    --space-m: ;
+    --space-l: ;
+    --space-xl: ;
+
+    /* Annet */
+    --radius: ;
 }
 
 /* ---- Generelt ---- */
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { }
+a { }
+:focus-visible { }
 
 .visually-hidden {
     position: absolute;
@@ -22,43 +46,93 @@ body {
 }
 
 /* ---- Felles komponenter ---- */
+.button { }
+.button:hover { }
+.button:focus-visible { }
+
+/* Header */
 .header { }
 .menu-toggle { }
 .logo { }
 .cart { }
 .main-menu { }
 .main-menu[hidden] { display: none; }
+.main-menu ul { }
+.main-menu a { }
 .checkout-link { }
 
+/* Produktkort (brukes på forside og produktside) */
+.product-card { }
+.product-card-image { }
+.product-card-image img { }
+.button-basket { }
+.product-card-info { }
+.product-card-price { }
+.product-card-weight { }
+
+/* Footer */
 .footer { }
 .footer .logo { }
+.footer hr { }
 .newsletter-form { }
+.newsletter-form input { }
+.newsletter-form button { }
 
 /* ---- Forside ---- */
-.hero { 
-    background-image: url("images/hero.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    min-height: 600px;
-}
-.hero-container {
+.hero { }
+.hero-container { }
+.hero h1::after { }
+.hero-tagline { }
 
-}
-
-.hero-tagline {
-
-}
 .intro-cards { }
+.intro-card { }
+.intro-card + .intro-card { }
+.intro-card-subheading { }
+
 .how-it-works { }
+.steps { }
+.step { }
+.step + .step { }
+.step-text { }
+
 .popular-produce { }
+.carousel { }
+.carousel-item { }
 
 /* ---- Produktside ---- */
 .produce-catalogue { }
+.catalogue { }
+.catalogue-item { }
+
 .map-section { }
+.farm-map { }
+.map-status { }
+.farm-list { }
 
 /* ---- Kontaktside ---- */
+.contact { }
+.contact-form { }
+.contact-form input { }
+.contact-form textarea { }
+.contact-form button { }
+.form-error { }
 
-/* ---- Chatbot ---- */
+/* ---- Chat ---- */
+.chat { }
+.chat-log { }
+.chat-message { }
+.chat-message--bot { }
+.chat-message--user { }
+.chat-sender { }
+.chat-bubble { }
+.chat-status { }
+.chat-form { }
+.chat-form textarea { }
+.chat-send { }
 
-/* ---- Responsivt (@media) ---- */
+/* ---- Tilstander (settes av JavaScript) ---- */
+.is-open { }
+
+/* ---- Responsivt (alltid sist) ---- */
+@media (max-width: 1024px) { }
+@media (max-width: 768px) { }
