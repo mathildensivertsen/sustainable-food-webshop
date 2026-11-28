@@ -110,7 +110,7 @@ textarea:focus {
 
 /* Menyen vises rett under headeren når JavaScript fjerner "hidden" */
 .main-menu {
-    padding: 24px 40px;
+    padding: 24px 42px;
     background-color: var(--green-hover);
     text-align: center;
 }
@@ -178,7 +178,7 @@ textarea:focus {
 
 /* ---------- Footer ---------- */
 .footer {
-    padding: 48px 40px 64px 40px;
+    padding: 48px 42px 64px 42px;
     background-color: var(--red);
     color: var(--white);
 }
@@ -186,7 +186,7 @@ textarea:focus {
 .footer .logo {
     display: block;
     margin: 0 0 24px 0;
-    font-size: 40px;
+    font-size: 48px;
     color: var(--white);
 }
 
@@ -284,7 +284,7 @@ textarea:focus {
     flex-direction: column;
     align-items: center;
     gap: 24px;
-    padding: 64px 40px;
+    padding: 64px 42px;
     border-right: 1px solid var(--dark);
     text-align: center;
 }
@@ -390,11 +390,11 @@ textarea:focus {
 
 /* ---------- Forside: populære produkter ---------- */
 .popular-produce {
-    padding: 64px 40px;
+    padding: 64px 42px;
 }
 
 .popular-produce h2 {
-    margin: 0 0 40px 0;
+    margin: 0 0 42px 0;
     font-size: 28px;
     text-transform: uppercase;
 }
