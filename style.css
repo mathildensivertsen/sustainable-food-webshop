@@ -1,40 +1,45 @@
-/* ==========================================================
-   FRAM – style.css
-   Rekkefølge: variabler, generelt, felles, sider, responsivt
-   ========================================================== */
-
-/* ---- Variabler (hent verdiene fra Figma) ---- */
+/* ---------- Farger ---------- */
 :root {
-    /* Farger */
-    --color-cream: ;
-    --color-red: ;
-    --color-green: ;
-    --color-green-dark: ;
-    --color-blue-grey: ;
-    --color-text: ;
-    --color-white: ;
-
-    /* Fonter */
-    --font-serif: ;
-    --font-sans: ;
-
-    /* Avstander */
-    --space-s: ;
-    --space-m: ;
-    --space-l: ;
-    --space-xl: ;
-
-    /* Annet */
-    --radius: ;
+    --dark: #0b0a08;
+    --grey: #49484b;
+    --white: #ffffff;
+    --cream: #f7f2de;
+    --sky: #e1eaf0;
+    --green: #28bd6d;
+    --green-hover: #008f51;
+    --red: #cb1d0b;
+    --red-hover: #a60f00;
 }
 
-/* ---- Generelt ---- */
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
-img { max-width: 100%; height: auto; }
-h1, h2, h3 { }
-a { }
-:focus-visible { }
+/* ---------- Generelt ---------- */
+* {
+    box-sizing: border-box; /* padding og border regnes med i bredden */
+}
+
+body {
+    margin: 0;
+    font-family: "Arimo", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--dark);
+}
+
+h1, h2, h3 {
+    font-weight: 400; /* nettleseren gjør overskrifter fete som standard */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+    outline: 3px solid var(--dark); /* synlig fokus for tastaturbrukere */
+    outline-offset: 2px;
+}
 
 .visually-hidden {
     position: absolute;
@@ -42,97 +47,399 @@ a { }
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
-    white-space: nowrap;
 }
 
-/* ---- Felles komponenter ---- */
-.button { }
-.button:hover { }
-.button:focus-visible { }
+/* ---------- Knapp ---------- */
+.button {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 8px;
+    background-color: var(--red);
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+}
 
-/* Header */
-.header { }
-.menu-toggle { }
-.logo { }
-.cart { }
-.main-menu { }
-.main-menu[hidden] { display: none; }
-.main-menu ul { }
-.main-menu a { }
-.checkout-link { }
+.button:hover {
+    background-color: var(--red-hover);
+}
 
-/* Produktkort (brukes på forside og produktside) */
-.product-card { }
-.product-card-image { }
-.product-card-image img { }
-.button-basket { }
-.product-card-info { }
-.product-card-price { }
-.product-card-weight { }
+/* ---------- Header ---------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 42px;
+    background-color: var(--cream);
+    border-bottom: 1px solid var(--dark);
+    max-height: 72px;
+}
 
-/* Footer */
-.footer { }
-.footer .logo { }
-.footer hr { }
-.newsletter-form { }
-.newsletter-form input { }
-.newsletter-form button { }
+.logo {
+    font-family: "Frank Ruhl Libre", Georgia, serif;
+    font-weight: 300;
+    font-size: 28px;
+    color: var(--dark);
+    text-decoration: none;
+}
 
-/* ---- Forside ---- */
-.hero { }
-.hero-container { }
-.hero h1::after { }
-.hero-tagline { }
+.menu-toggle {
+    width: 80px; /* lik bredde som .cart holder logoen midtstilt */
+    text-align: left;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
 
-.intro-cards { }
-.intro-card { }
-.intro-card + .intro-card { }
-.intro-card-subheading { }
+.cart {
+    width: 47px;
+    height: 36px;
+    padding: 10px 0;
+    border: none;
+    border-radius: 50px;
+    background-color: var(--green);
+    font-size: 14px;
+    cursor: pointer;
+}
 
-.how-it-works { }
-.steps { }
-.step { }
-.step + .step { }
-.step-text { }
+.cart:hover {
+    background-color: var(--green-hover);
+    color: var(--white);
+}
 
-.popular-produce { }
-.carousel { }
-.carousel-item { }
+/* Menyen vises rett under headeren når JavaScript fjerner "hidden" */
+.main-menu {
+    padding: 24px 40px;
+    background-color: var(--green-hover);
+    text-align: center;
+}
 
-/* ---- Produktside ---- */
-.produce-catalogue { }
-.catalogue { }
-.catalogue-item { }
+.main-menu[hidden] {
+    display: none; /* uten denne vises menyen alltid når den har padding/bakgrunn */
+}
 
-.map-section { }
-.farm-map { }
-.map-status { }
-.farm-list { }
+.main-menu ul {
+    margin: 0 0 24px 0;
+    padding: 0;
+    list-style: none;
+}
 
-/* ---- Kontaktside ---- */
-.contact { }
-.contact-form { }
-.contact-form input { }
-.contact-form textarea { }
-.contact-form button { }
-.form-error { }
+.main-menu a {
+    display: block;
+    padding: 8px;
+    font-size: 28px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--dark);
+}
 
-/* ---- Chat ---- */
-.chat { }
-.chat-log { }
-.chat-message { }
-.chat-message--bot { }
-.chat-message--user { }
-.chat-sender { }
-.chat-bubble { }
-.chat-status { }
-.chat-form { }
-.chat-form textarea { }
-.chat-send { }
+/* ---------- Produktkort ---------- */
+.product-card-image {
+    position: relative; /* knappen plasseres i forhold til bildet */
+}
 
-/* ---- Tilstander (settes av JavaScript) ---- */
-.is-open { }
+.product-card-image img {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+}
 
-/* ---- Responsivt (alltid sist) ---- */
-@media (max-width: 1024px) { }
-@media (max-width: 768px) { }
+.button-basket {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--dark);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.button-basket:hover {
+    background-color: var(--grey);
+}
+
+.product-card-info h3 {
+    margin: 12px 0 0 0;
+    font-size: 20px;
+}
+
+.product-card-price {
+    margin: 0;
+    font-size: 20px;
+}
+
+.product-card-weight {
+    margin: 4px 0 0 0;
+    color: var(--grey);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    padding: 48px 40px 64px 40px;
+    background-color: var(--red);
+    color: var(--white);
+}
+
+.footer .logo {
+    display: block;
+    margin: 0 0 24px 0;
+    font-size: 40px;
+    color: var(--white);
+}
+
+.footer hr {
+    margin-bottom: 48px;
+    border: none;
+    border-top: 1px solid var(--white);
+}
+
+.footer h2 {
+    margin: 0 0 24px 0;
+    font-size: 32px;
+    text-transform: uppercase;
+}
+
+.footer h2 + p {
+    max-width: 400px;
+    margin: 0 0 32px 0;
+    font-family: "Frank Ruhl Libre", Georgia, serif;
+    font-weight: 300;
+    font-size: 22px;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+}
+
+.newsletter-form input {
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.newsletter-form button {
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--sky);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.newsletter-form button:hover {
+    background-color: var(--white);
+}
+
+/* ---------- Forside: hero ---------- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(105vh - 105px);
+    background-image: url("images/hero.png");
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: "Frank Ruhl Libre", Georgia, serif;
+    font-weight: 300;
+    font-size: 140px;
+    line-height: 1;
+}
+
+.hero-line {
+    width: 1px;
+    height: 120px;
+    margin: 24px auto;
+    background-color: var(--white);
+}
+
+.hero-tagline {
+    max-width: 400px;
+    margin: 0 auto;
+    font-size: 28px;
+    text-transform: uppercase;
+}
+
+/* ---------- Forside: intro-cards ---------- */
+.intro-cards {
+    display: flex;
+    flex-wrap: wrap; 
+}
+
+.intro-card {
+    flex: 1 1 400px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 64px 40px;
+    border-right: 1px solid var(--dark);
+    text-align: center;
+}
+
+.intro-card:last-child {
+    border-right: none;
+}
+
+.intro-card-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; 
+    width: 100%;
+    max-width: 407px;
+}
+
+.intro-card h2 {
+    margin: 0;
+    font-size: 36px;
+    text-transform: uppercase;
+}
+
+.intro-card p {
+    margin: 0;
+}
+
+.intro-card img {
+    width: 100%;
+    max-width: 460px;
+    border-radius: 16px;
+}
+
+.intro-card-text {
+    width: 100%;
+    max-width: 407px;
+}
+
+.intro-card .button {
+    width: 100%;
+    max-width: 460px;
+}
+/* ---------- Forside: how-it-works ---------- */
+.how-it-works {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: var(--cream);
+    border-top: 1px solid var(--dark);
+    border-bottom: 1px solid var(--dark);
+}
+
+.how-it-works h2 {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 48px;
+    border-right: 1px solid var(--dark);
+    font-size: 36px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.steps {
+    flex: 2 1 400px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    padding: 48px 32px;
+    border-bottom: 1px solid var(--dark);
+}
+
+.step:last-child {
+    border-bottom: none;
+}
+
+.step h3 {
+    flex: 1 1 200px;
+    margin: 0;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.step p,
+.step-text {
+    flex: 2 1 300px;
+    margin: 0;
+    font-size: 15px;
+}
+
+.step-text a {
+    display: block;
+    margin-top: 16px;
+    color: var(--grey);
+}
+
+/* ---------- Forside: populære produkter ---------- */
+.popular-produce {
+    padding: 64px 40px;
+}
+
+.popular-produce h2 {
+    margin: 0 0 40px 0;
+    font-size: 28px;
+    text-transform: uppercase;
+}
+
+.carousel {
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0 0 16px 0;
+    list-style: none;
+    overflow-x: auto; /* scroller sideveis når kortene ikke får plass */
+}
+
+.carousel-item {
+    flex: 0 0 300px; /* fast bredde, krymper ikke */
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 768px) {
+    .header,
+    .footer,
+    .popular-produce {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .hero h1 {
+        font-size: 80px;
+    }
+
+    .hero-tagline {
+        font-size: 20px;
+    }
+
+    .intro-card {
+        border-right: none;
+        border-bottom: 1px solid var(--dark);
+    }
+
+    .how-it-works h2 {
+        border-right: none;
+        border-bottom: 1px solid var(--dark);
+    }
+
+    .carousel-item {
+        flex-basis: 240px;
+    }
+}
