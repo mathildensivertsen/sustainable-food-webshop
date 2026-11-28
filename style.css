@@ -23,6 +23,9 @@ body {
     line-height: 1.5;
     color: var(--dark);
 }
+button, input, textarea {
+    font-family: inherit;
+}
 
 h1, h2, h3 {
     font-weight: 400; 
@@ -72,7 +75,8 @@ textarea:focus {
     padding: 12px 42px;
     background-color: var(--cream);
     border-bottom: 1px solid var(--dark);
-    max-height: 72px;
+    flex-wrap: wrap;
+    min-height: 72px;
 }
 
 .logo {
@@ -84,7 +88,7 @@ textarea:focus {
 }
 
 .menu-toggle {
-    width: 80px; 
+    width: 47px; 
     text-align: left;
     border: none;
     background: none;
@@ -108,15 +112,15 @@ textarea:focus {
     color: var(--white);
 }
 
-/* Menyen vises rett under headeren når JavaScript fjerner "hidden" */
 .main-menu {
     padding: 24px 42px;
     background-color: var(--green-hover);
     text-align: center;
+    width: 100%;
 }
 
 .main-menu[hidden] {
-    display: none; /* uten denne vises menyen alltid når den har padding/bakgrunn */
+    display: none; 
 }
 
 .main-menu ul {
@@ -136,7 +140,7 @@ textarea:focus {
 
 /* ---------- Produktkort ---------- */
 .product-card-image {
-    position: relative; /* knappen plasseres i forhold til bildet */
+    position: relative; 
 }
 
 .product-card-image img {
@@ -161,6 +165,7 @@ textarea:focus {
     background-color: var(--grey);
 }
 
+.product-card-info h2,
 .product-card-info h3 {
     margin: 12px 0 0 0;
     font-size: 24px;
@@ -415,38 +420,6 @@ textarea:focus {
     flex: 1 0 280px;
 }
 
-/* ---------- Mobil og nettbrett ---------- */
-@media (max-width: 768px) {
-    .header,
-    .footer,
-    .popular-produce {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .hero h1 {
-        font-size: 80px;
-    }
-
-    .hero-tagline {
-        font-size: 20px;
-    }
-
-    .intro-card {
-        border-right: none;
-        border-bottom: 1px solid var(--dark);
-    }
-
-    .how-it-works h2 {
-        border-right: none;
-        border-bottom: 1px solid var(--dark);
-    }
-
-    .carousel-item {
-        flex-basis: 240px;
-    }
-}
-
 /* ---------- Produktside ---------- */
 .produce-catalogue {
     padding: 64px 42px;
@@ -467,7 +440,7 @@ textarea:focus {
 
 .catalogue {
     display: flex;
-    flex-wrap: wrap; /* kortene går til neste rad når det ikke er plass */
+    flex-wrap: wrap; 
     gap: 18px;
     margin: 0;
     padding: 0;
@@ -486,13 +459,13 @@ textarea:focus {
 }
 
 .product-card-weight {
-    width: 100%; /* tvinger vekten ned på ny linje under navnet */
+    width: 100%; 
 }
 
 /* ---------- Produktside: kart ---------- */
 .map-section {
     display: flex;
-    flex-wrap: wrap; /* tittel og kart legges under hverandre på smal skjerm */
+    flex-wrap: wrap; 
     background-color: var(--cream);
     border-top: 1px solid var(--dark);
 }
@@ -522,31 +495,6 @@ textarea:focus {
     border: none;
 }
 
-/* ---------- Produktside: mobil og nettbrett ---------- */
-@media (max-width: 1024px) {
-    .catalogue-item {
-        flex: 0 0 calc((100% - 18px) / 2); /* to kort, 1 gap */
-    }
-}
-
-@media (max-width: 768px) {
-    .produce-catalogue {
-        padding: 48px 20px;
-    }
-
-     .catalogue-item {
-        flex: 0 0 100%; 
-    }
-
-    .map-section h2 {
-        border-right: none;
-        border-bottom: 1px solid var(--dark);
-    }
-
-    .farm-map {
-        padding: 32px 20px;
-    }
-}
 /* ---------- Kontaktside ---------- */
 .contact {
     padding: 48px 42px 64px 42px;
@@ -680,7 +628,6 @@ textarea:focus {
     color: var(--red);
 }
 
-/* Skjema: tekstfelt og send-knapp på samme linje */
 .chat-form {
     display: flex;
     align-items: flex-end;
@@ -712,4 +659,129 @@ textarea:focus {
 
 .chat-send:hover {
     background-color: var(--red-hover);
+}
+/* ---------- Responsivt (mobil/nettbrett ---------- */
+
+/* Nettbrett */
+@media (max-width: 1024px) {
+    .catalogue-item {
+        flex: 0 0 calc((100% - 18px) / 2); /* to kort per rad */
+    }
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+
+    /* Felles */
+    .header,
+    .footer,
+    .popular-produce {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .footer .logo {
+        font-size: 40px;
+    }
+
+    .footer h2 {
+        font-size: 26px;
+    }
+
+    /* Forside */
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero h1 {
+        font-size: 80px;
+    }
+
+    .hero-line {
+        height: 80px;
+    }
+
+    .hero-tagline {
+        font-size: 20px;
+    }
+
+    .intro-card {
+        padding: 40px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--dark);
+    }
+
+    .intro-card:last-child {
+        border-bottom: none;
+    }
+
+    .intro-card h2,
+    .how-it-works h2 {
+        font-size: 28px;
+    }
+
+    .how-it-works h2 {
+        padding: 32px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--dark);
+    }
+
+    .step {
+        padding: 32px 20px;
+    }
+
+    .carousel-item {
+        flex-basis: 240px;
+    }
+
+    /* Produktside */
+    .produce-catalogue {
+        padding: 48px 20px;
+    }
+
+    .produce-catalogue h1 {
+        font-size: 28px;
+    }
+
+    .produce-catalogue > p {
+        font-size: 18px;
+    }
+
+    .catalogue-item {
+        flex: 0 0 100%; /* ett kort per rad */
+    }
+
+    .map-section h2 {
+        padding: 32px 20px;
+        font-size: 28px;
+        border-right: none;
+        border-bottom: 1px solid var(--dark);
+    }
+
+    .farm-map {
+        padding: 32px 20px;
+    }
+
+    /* Kontaktside */
+    .contact {
+        padding: 40px 20px 48px 20px;
+    }
+
+    .contact h1 {
+        font-size: 28px;
+    }
+
+    /* Chat */
+    .chat {
+        min-height: 0;
+        padding: 0;
+        background-image: none;
+    }
+
+    .chat-box {
+        max-width: 100%;
+        height: calc(100vh - 72px);
+        padding: 20px;
+        border-radius: 0;
+    }
 }
