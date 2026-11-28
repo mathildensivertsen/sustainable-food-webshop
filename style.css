@@ -416,7 +416,7 @@ textarea:focus {
 /* ---------- Kontaktside ---------- */
 .contact {
     padding: 48px 42px 64px 42px;
-    background-color: var(--sky);
+    background-color: var(--cream);
     min-height: calc(105vh - 105px);
 }
 
