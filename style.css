@@ -601,4 +601,115 @@ textarea:focus {
     background-color: var(--red-hover);
 }
 
-/* ---------- Kontaktside: Mobil og nettbrett---------- */
+/* ---------- Chat ---------- */
+.chat {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(105vh - 105px);
+    padding: 48px 20px;
+    background-image: url("images/hero.png");
+    background-size: cover;
+    background-position: center;
+    
+}
+
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 664px;
+    height: 720px;
+    padding: 32px;
+    border-radius: 24px;
+    background-color: var(--white);
+}
+
+.chat-log {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+}
+
+.chat-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-message--user {
+    justify-content: flex-end;
+}
+
+.chat-sender {
+    font-family: "Frank Ruhl Libre", Georgia, serif;
+    font-weight: 300;
+}
+
+.chat-bubble {
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: var(--cream);
+    font-size: 16px;
+}
+
+.chat-message--user .chat-bubble {
+    max-width: 80%;
+    border-radius: 12px;
+    background-color: var(--sky);
+}
+
+/* "Typing..." og feilmelding */
+.chat-status {
+    margin: 0;
+    font-size: 14px;
+}
+
+.chat-status.is-error {
+    padding: 8px;
+    border: 1px solid var(--red);
+    text-align: center;
+    color: var(--red);
+}
+
+/* Skjema: tekstfelt og send-knapp på samme linje */
+.chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.chat-form textarea {
+    flex: 1;
+    min-height: 100px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--sky);
+    font-family: "Arimo", Arial, sans-serif;
+    font-size: 16px;
+    resize: none;
+}
+
+.chat-send {
+    width: 56px;
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--red);
+    color: var(--white);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.chat-send:hover {
+    background-color: var(--red-hover);
+}
