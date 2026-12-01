@@ -7,7 +7,8 @@
     <title>Contact FRAM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&family=Frank+Ruhl+Libre:wght@300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&family=Frank+Ruhl+Libre:wght@300&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -44,14 +45,16 @@
             <p>Have a question about our produce, your delivery or how Fram works? Send us a message and we will get
                 back to you as soon as we can.</p>
 
-            <form class="contact-form">
+            <form class="contact-form" id="contact-form" novalidate>
                 <label for="contact-name" class="visually-hidden">First name</label>
                 <input type="text" id="contact-name" name="first-name" placeholder="First name"
-                    autocomplete="given-name" required>
+                    autocomplete="given-name" aria-describedby="contact-name-error" required>
+                <p id="contact-name-error" class="form-error" role="alert"></p>
 
                 <label for="contact-email" class="visually-hidden">E-mail address</label>
                 <input type="email" id="contact-email" name="email" placeholder="E-mail address" autocomplete="email"
-                    required>
+                    aria-describedby="contact-email-error" required>
+                <p id="contact-email-error" class="form-error" role="alert"></p>
 
                 <label for="contact-message" class="visually-hidden">Message</label>
                 <textarea id="contact-message" name="message" placeholder="Message" required></textarea>

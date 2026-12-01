@@ -582,6 +582,15 @@ textarea:focus {
     background-color: var(--red-hover);
 }
 
+.form-error {
+    margin: 0;
+    font-size: 14px;
+    color: var(--red);
+}
+
+.form-error:empty {
+    display: none;
+}
 /* ---------- Chat ---------- */
 .chat {
     display: flex;
