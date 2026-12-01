@@ -57,9 +57,12 @@
                 <p id="contact-email-error" class="form-error" role="alert"></p>
 
                 <label for="contact-message" class="visually-hidden">Message</label>
-                <textarea id="contact-message" name="message" placeholder="Message" required></textarea>
+                <textarea id="contact-message" name="message" placeholder="Message"
+                    aria-describedby="contact-message-error" required></textarea>
+                <p id="contact-message-error" class="form-error" role="alert"></p>
 
                 <button type="submit">Send</button>
+                <p id="contact-success" class="form-success" role="status"></p>
             </form>
         </section>
     </main>
