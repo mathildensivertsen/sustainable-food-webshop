@@ -72,14 +72,19 @@
         <hr>
         <h2>Stay updated</h2>
         <p>Sign up for our newsletter to be the first to know about new produce or other exciting news!</p>
-        <form class="newsletter-form">
-            <label for="first-name" class="visually-hidden">First name</label>
-            <input type="text" id="first-name" name="first-name" placeholder="First name" required>
+         <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-name" class="visually-hidden">First name</label>
+            <input type="text" id="newsletter-name" name="first-name" placeholder="First name" autocomplete="given-name"
+                aria-describedby="newsletter-name-error" required>
+            <p id="newsletter-name-error" class="form-error" role="alert"></p>
 
-            <label for="email" class="visually-hidden">E-mail address</label>
-            <input type="email" id="email" name="email" placeholder="E-mail address" required>
+            <label for="newsletter-email" class="visually-hidden">E-mail address</label>
+            <input type="email" id="newsletter-email" name="email" placeholder="E-mail address" autocomplete="email"
+                aria-describedby="newsletter-email-error" required>
+            <p id="newsletter-email-error" class="form-error" role="alert"></p>
 
             <button type="submit">Send</button>
+            <p id="newsletter-success" class="form-success" role="status"></p>
         </form>
     </footer>
     <script src="script.js"></script>

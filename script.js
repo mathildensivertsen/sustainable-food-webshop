@@ -86,3 +86,41 @@ if (contactForm) {
 
 
 /* ---------- Nyhetsbrev i footer ---------- */
+
+const newsletterForm = document.getElementById('newsletter-form')
+const newsletterName = document.getElementById('newsletter-name')
+const newsletterNameError = document.getElementById('newsletter-name-error')
+const newsletterEmail = document.getElementById('newsletter-email')
+const newsletterEmailError = document.getElementById('newsletter-email-error')
+const newsletterSuccess = document.getElementById('newsletter-success')
+
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (event) => {
+        event.preventDefault()
+
+        const name = newsletterName.value.trim()
+        const email = newsletterEmail.value.trim()
+
+        let isValid = true
+        newsletterSuccess.textContent = ''
+
+         if (name === '') {
+            newsletterNameError.textContent = 'Please enter your first name.'
+            isValid = false
+        } else {
+            newsletterNameError.textContent = ''
+        }
+
+        if (email === '' || !email.includes('@')|| !email.includes('.')) {
+            newsletterEmailError.textContent = 'Please enter a valid e-mail address.'
+            isValid = false
+        } else {
+           newsletterEmailError.textContent = ''
+        }
+
+        if (isValid) {
+            newsletterSuccess.textContent = 'Thank you for signing up!'
+            newsletterForm.reset()
+        }
+    })
+}

@@ -277,6 +277,11 @@ textarea:focus {
     background-color: var(--white);
 }
 
+.footer .form-error,
+.footer .form-success {
+    color: var(--white);
+}
+
 /* ---------- Forside: hero ---------- */
 .hero {
     display: flex;

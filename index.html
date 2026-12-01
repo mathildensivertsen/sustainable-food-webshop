@@ -7,7 +7,8 @@
     <title>Main page FRAM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&family=Frank+Ruhl+Libre:wght@300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&family=Frank+Ruhl+Libre:wght@300&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,8 +26,8 @@
 
         <nav id="main-menu" class="main-menu" aria-label="Main menu">
             <div class="main-menu-top">
-                 <button class="menu-close" aria-label="Close menu">✕</button>
-                 <a href="index.html" class="logo">FRAM</a>
+                <button class="menu-close" aria-label="Close menu">✕</button>
+                <a href="index.html" class="logo">FRAM</a>
             </div>
             <ul>
                 <li><a href="products.html">Products</a></li>
@@ -60,7 +61,7 @@
             <article class="intro-card">
                 <div class="intro-card-heading">
                     <h2>Ask us about anything</h2>
-                     <p class="intro-card-subheading">All your questions answered</p>
+                    <p class="intro-card-subheading">All your questions answered</p>
                 </div>
                 <img src="images/farmer.png" alt="A farmer pointing across a field">
                 <p class="intro-card-text">New produce is added continuously as time goes by and the seasons change.</p>
@@ -155,14 +156,19 @@
         <hr>
         <h2>Stay updated</h2>
         <p>Sign up for our newsletter to be the first to know about new produce or other exciting news!</p>
-        <form class="newsletter-form">
-            <label for="first-name" class="visually-hidden">First name</label>
-            <input type="text" id="first-name" name="first-name" placeholder="First name" required>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-name" class="visually-hidden">First name</label>
+            <input type="text" id="newsletter-name" name="first-name" placeholder="First name" autocomplete="given-name"
+                aria-describedby="newsletter-name-error" required>
+            <p id="newsletter-name-error" class="form-error" role="alert"></p>
 
-            <label for="email" class="visually-hidden">E-mail address</label>
-            <input type="email" id="email" name="email" placeholder="E-mail address" required>
+            <label for="newsletter-email" class="visually-hidden">E-mail address</label>
+            <input type="email" id="newsletter-email" name="email" placeholder="E-mail address" autocomplete="email"
+                aria-describedby="newsletter-email-error" required>
+            <p id="newsletter-email-error" class="form-error" role="alert"></p>
 
             <button type="submit">Send</button>
+            <p id="newsletter-success" class="form-success" role="status"></p>
         </form>
     </footer>
 
