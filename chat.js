@@ -45,6 +45,11 @@ chatForm.addEventListener('submit', (event) => {
 })
 
 async function getReply() {
+    const typing = document.createElement('li')
+    typing.className = 'chat-message chat-message--bot'
+    typing.innerHTML = '<span class="chat-sender">FRAM</span><p class="chat-bubble typing-dots"><span></span><span></span><span></span></p>'
+    chatLog.appendChild(typing)
+
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -60,6 +65,7 @@ async function getReply() {
     const data = await response.json()
     const reply = data.choices[0].message.content
 
+    typing.remove()
     addMessage(reply, 'bot')
     messages.push({ role: 'assistant', content: reply })
 
