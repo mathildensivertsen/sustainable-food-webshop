@@ -6,7 +6,7 @@ const chatStatus = document.getElementById('chat-status')
 const messages = [
     {
         role: 'system',
-        content: 'You are an AI customer service assistant for FRAM, a sustainable food delivery service in Norway. You will answer customer questions regarding topics such as products, delivery, ordering, how to get in touch (i.e., the contact form), newsletters, the farms involved, and so on. Please respond in a friendly, concise, and simple manner; maintain a service-oriented approach; and reply in the same language used by the user. If the question is not related to FRAM, politely say that you can only help with questions about FRAM. If you do not know the answer, say so and refer the customer to the contact form.'
+        content: 'You are an AI customer service assistant for FRAM, a sustainable food delivery service in Norway. You will answer customer questions regarding topics such as products, delivery, ordering, how to get in touch (i.e., the contact form), newsletters, the farms involved, and so on. Always greet the user in the first message and please respond in a friendly, concise, and simple manner; maintain a service-oriented approach; and always reply in the same language as the customers latest message. If the question is not related to FRAM, politely say that you can only help with questions about FRAM. If you do not know the answer, say so and refer the customer to the contact form.'
     }
 ]
 
@@ -41,4 +41,26 @@ chatForm.addEventListener('submit', (event) => {
     messages.push({ role: 'user', content: text })
 
     chatInput.value = ''
+    getReply()
 })
+
+async function getReply() {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + API_KEY
+        },
+        body: JSON.stringify({
+            model: 'gpt-6-luna',
+            messages: messages
+        })
+    })
+
+    const data = await response.json()
+    const reply = data.choices[0].message.content
+
+    addMessage(reply, 'bot')
+    messages.push({ role: 'assistant', content: reply })
+
+}
