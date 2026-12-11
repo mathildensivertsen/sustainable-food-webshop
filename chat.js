@@ -45,28 +45,40 @@ chatForm.addEventListener('submit', (event) => {
 })
 
 async function getReply() {
+    chatStatus.textContent = ''
+    chatStatus.classList.remove('is-error')
+
     const typing = document.createElement('li')
     typing.className = 'chat-message chat-message--bot'
     typing.innerHTML = '<span class="chat-sender">FRAM</span><p class="chat-bubble typing-dots"><span></span><span></span><span></span></p>'
     chatLog.appendChild(typing)
 
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + API_KEY
-        },
-        body: JSON.stringify({
-            model: 'gpt-6-luna',
-            messages: messages
+    try {
+        const response = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + API_KEY
+            },
+            body: JSON.stringify({
+                model: 'gpt-6-luna',
+                messages: messages
+            })
         })
-    })
 
-    const data = await response.json()
-    const reply = data.choices[0].message.content
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status)
+        }
 
-    typing.remove()
-    addMessage(reply, 'bot')
-    messages.push({ role: 'assistant', content: reply })
+        const data = await response.json()
+        const reply = data.choices[0].message.content
 
+        typing.remove()
+        addMessage(reply, 'bot')
+        messages.push({ role: 'assistant', content: reply })
+    } catch (error) {
+        typing.remove()
+        chatStatus.textContent = 'Failed to connect. Wait and try again later.'
+        chatStatus.classList.add('is-error')
+    }
 }
