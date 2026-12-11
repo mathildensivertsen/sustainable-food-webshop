@@ -842,6 +842,10 @@ textarea:focus {
         border-bottom: 1px solid var(--dark);
     }
 
+    .product-card-image img {
+    height: 250px;
+    object-fit: cover;
+}
     .farm-map {
         padding: 32px 20px;
     }

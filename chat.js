@@ -82,3 +82,10 @@ async function getReply() {
         chatStatus.classList.add('is-error')
     }
 }
+
+chatInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault()
+        chatForm.requestSubmit()
+    }
+})

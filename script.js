@@ -16,6 +16,13 @@ menuClose.addEventListener('click', () => {
     menuToggle.setAttribute('aria-expanded', 'false')
 })
 
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        mainMenu.classList.remove('is-open')
+        menuToggle.setAttribute('aria-expanded', 'false')
+    }
+})
+
 /* ---------- Handlekurv ----------- */
 
 const cart = []
@@ -125,4 +132,3 @@ if (newsletterForm) {
     })
 }
 
-/* ---------- Chatbot ---------- */
