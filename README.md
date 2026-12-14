@@ -16,7 +16,7 @@ No installation, Node.js or npm is needed.
 
 ### API key (for the chatbot)
 
-The API key is not included in the repository.
+The API key is NOT included in the repository.
 
 1. Copy `config.example.js` and name the copy `config.js`.
 2. Open `config.js` and replace the placeholder with your own key:
@@ -27,7 +27,7 @@ The API key is not included in the repository.
 
 ## Running locally
 
-Open `index.html` in a browser, for example with `open index.html` on the terminal on Mac.
+Open `index.html` in a browser, for example with `open index.html` on the terminal.
 
 The embedded map may not load when the page is opened as a file. If so, start a local server in the project folder:
 
@@ -52,7 +52,7 @@ and open `http://localhost:8000`.
 - Header, footer and menu are copied into every HTML file.
 - The API key is used in browser code and can be seen in DevTools. This is for learning only and should not be used in production.
 - The Google map is third-party content and can set cookies.
-- IKKE FERDIG: chatbot limitations (the bot can give wrong answers, messages are sent to OpenAI, etc.).
+- The AI chatbot can give wrong answers and messages are sent to OpenAI. As the website is not a working website, the bot will not be able to answer realistically about products og services .
 
 ## Future improvements
 
