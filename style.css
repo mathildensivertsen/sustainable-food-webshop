@@ -288,7 +288,7 @@ textarea:focus {
     justify-content: center;
     align-items: center;
     min-height: calc(105vh - 105px);
-    background-image: url("images/hero.png");
+    background-image: url("images/hero.jpeg");
     background-size: cover;
     background-position: center;
     color: var(--white);
@@ -603,7 +603,7 @@ textarea:focus {
     align-items: center;
     min-height: calc(105vh - 105px);
     padding: 48px 20px;
-    background-image: url("images/chat-background.png");
+    background-image: url("images/chat-background.jpeg");
     background-size: cover;
     background-position: center;
     
