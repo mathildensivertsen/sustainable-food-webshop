@@ -8,7 +8,7 @@ The site has four pages: a home page, a product page with a map of partner farms
 
 1. Clone the repository:
    ```
-   git clone https://github.com/mathildenoviksivertsen/sustainable-food-webshop.git
+   git clone https://github.com/mathildensivertsen/sustainable-food-webshop.git
    ```
 2. Open the folder in VS Code.
 
